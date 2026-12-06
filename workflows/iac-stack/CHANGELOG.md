@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/abinnovision/actions/compare/iac-stack-source-v1.5.0...iac-stack-source-v2.0.0) (2026-12-06)
+
+
+### ⚠ BREAKING CHANGES
+
+* **iac-stack:** plan and apply only affected roots ([#764](https://github.com/abinnovision/actions/issues/764))
+
+### Features
+
+* **iac-stack:** plan and apply only affected roots ([#764](https://github.com/abinnovision/actions/issues/764)) ([65399cc](https://github.com/abinnovision/actions/commit/65399ccf8d5e5e52a54f0f54d5771e146f6ba195))
+
 ## [1.5.0](https://github.com/abinnovision/actions/compare/iac-stack-source-v1.4.0...iac-stack-source-v1.5.0) (2026-11-21)
 
 
