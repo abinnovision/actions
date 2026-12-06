@@ -60,6 +60,16 @@ on:
           **Default:** Falls back to the root directory if not provided.
           **Example:** `{name}`, `infra/{path}`
 
+      affected:
+        type: boolean
+        required: false
+        default: true
+        description: |-
+          Plan on trusted pull requests and apply on pushes to `default-branch` only the roots affected by the change,
+          found with `tallyrelease affected`. Pushes diff against the last successful push run, so a failed apply is
+          retried by the next push. A `workflow_dispatch` run on `default-branch` always applies every root.
+          **Default:** `true`. Set to `false` to plan and apply every root.
+
       default-branch:
         type: string
         required: false
@@ -142,12 +152,14 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+      # Last successful run lookup of `tallyrelease affected` on push.
+      actions: read
     outputs:
       # Commit under test: PR head, merge group head or the pushed commit.
       commit-sha: ${{ steps.event.outputs.commit-sha }}
 
-      # Operation against the backend: pr, main or none.
-      mode: ${{ steps.event.outputs.mode }}
+      # Operation against the backend: pr, main or none. A dispatch on the default branch is main.
+      mode: ${{ steps.scope.outputs.mode }}
 
       # Whether credentialed jobs may run: false for fork and Dependabot pull requests.
       trusted: ${{ steps.event.outputs.trusted }}
@@ -158,7 +170,8 @@ jobs:
       # Root module directories as a compact JSON array.
       roots: ${{ steps.roots.outputs.paths }}
 
-      # Roots that get a `Plan` job, as a compact JSON array. On trusted pull requests only the affected roots.
+      # Roots that get a `Plan` or `Apply` job, as a compact JSON array. Only the affected roots unless affected is
+      # disabled or the run is a dispatch.
       plan-roots: ${{ steps.plan-roots.outputs.paths }}
 
       # Roots that receive the GitHub provider token, as a compact JSON array.
@@ -175,13 +188,36 @@ jobs:
         with:
           default-branch: ${{ inputs.default-branch }}
 
-      # Check out the root files of the resolved commit only; root discovery reads the git tree. Trusted pull requests
-      # fetch the full history for `tallyrelease affected`.
+      # A dispatch on the default branch applies every root. Otherwise `tallyrelease affected` selects the roots of
+      # trusted pull requests and pushes, unless affected is disabled.
+      - name: Resolve scope
+        id: scope
+        env:
+          MODE: ${{ steps.event.outputs.mode }}
+          TRUSTED: ${{ steps.event.outputs.trusted }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          DEFAULT_BRANCH: ${{ inputs.default-branch }}
+          AFFECTED: ${{ inputs.affected }}
+        run: |
+          affected=false
+
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && "$REF" == "refs/heads/$DEFAULT_BRANCH" ]]; then
+            MODE=main
+          elif [[ "$MODE" == "main" || ( "$MODE" == "pr" && "$TRUSTED" == "true" ) ]]; then
+            affected="$AFFECTED"
+          fi
+
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "affected=$affected" >> "$GITHUB_OUTPUT"
+
+      # Check out the root files of the resolved commit only; root discovery reads the git tree. The full history is
+      # fetched for `tallyrelease affected`.
       - name: Checkout
         uses: actions/checkout@v7
         with:
           ref: ${{ steps.event.outputs.commit-sha }}
-          fetch-depth: ${{ steps.event.outputs.mode == 'pr' && steps.event.outputs.trusted == 'true' && '0' || '1' }}
+          fetch-depth: ${{ steps.scope.outputs.affected == 'true' && '0' || '1' }}
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -214,13 +250,13 @@ jobs:
 
       # `tallyrelease affected` reads the roots from the working tree.
       - name: Disable sparse checkout
-        if: steps.event.outputs.mode == 'pr' && steps.event.outputs.trusted == 'true'
+        if: steps.scope.outputs.affected == 'true'
         run: git sparse-checkout disable
 
       # The repository's `tallyrelease.yaml`, else a config with the terraform plugin only.
       - name: Resolve tallyrelease config
         id: tallyrelease-config
-        if: steps.event.outputs.mode == 'pr' && steps.event.outputs.trusted == 'true'
+        if: steps.scope.outputs.affected == 'true'
         run: |
           if [[ -f tallyrelease.yaml ]]; then
             echo "file=tallyrelease.yaml" >> "$GITHUB_OUTPUT"
@@ -229,10 +265,11 @@ jobs:
             echo "file=$RUNNER_TEMP/tallyrelease.yaml" >> "$GITHUB_OUTPUT"
           fi
 
-      # Units changed by the pull request, including those that call a changed local module.
+      # Units changed by the pull request or push, including those that call a changed local module. Pushes diff
+      # against the last successful push run, falling back to the push `before` commit.
       - name: Find affected units
         id: affected
-        if: steps.event.outputs.mode == 'pr' && steps.event.outputs.trusted == 'true'
+        if: steps.scope.outputs.affected == 'true'
         uses: abinnovision/actions@run-tallyrelease-dev
         with:
           args: |
@@ -240,8 +277,8 @@ jobs:
             --config
             ${{ steps.tallyrelease-config.outputs.file }}
 
-      # Affected units that are roots. Changed files outside every unit, such as `.tool-versions`, can affect any root,
-      # so every root is planned.
+      # Affected units that are roots, every root when affected is skipped. Changed files outside every unit, such as
+      # `.tool-versions`, can affect any root, so every root is selected.
       - name: Select planned roots
         id: plan-roots
         env:
@@ -259,7 +296,7 @@ jobs:
 
           skipped=$(jq -r --argjson paths "$paths" '[.[] | select(IN($paths[]) | not)] | join(", ")' <<< "$ROOTS")
           if [[ -n "$skipped" ]]; then
-            echo "::notice::Not affected, no plan: $skipped"
+            echo "::notice::Not affected, skipped: $skipped"
           fi
 
           echo "paths=$paths" >> "$GITHUB_OUTPUT"
@@ -267,7 +304,7 @@ jobs:
       - name: Evaluate
         id: evaluate
         env:
-          MODE: ${{ steps.event.outputs.mode }}
+          MODE: ${{ steps.scope.outputs.mode }}
           TRUSTED: ${{ steps.event.outputs.trusted }}
           ROOTS: ${{ steps.roots.outputs.paths }}
           INPUT_GITHUB_TOKEN_ROOTS: ${{ inputs.github-token-roots }}
@@ -529,12 +566,12 @@ jobs:
     needs:
       - configure
       - check
-    if: needs.configure.outputs.mode == 'main'
+    if: needs.configure.outputs.mode == 'main' && needs.configure.outputs.plan-roots != '[]'
     environment: ${{ inputs.apply-environment || null }}
     strategy:
       fail-fast: false
       matrix:
-        root: ${{ fromJSON(needs.configure.outputs.roots) }}
+        root: ${{ fromJSON(needs.configure.outputs.plan-roots) }}
     env:
       WORKING_DIR: ${{ matrix.root }}
       STATE_PREFIX: ${{ fromJSON(needs.configure.outputs.state-prefixes)[matrix.root] }}

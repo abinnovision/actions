@@ -6,24 +6,18 @@ It follows the shared [stack contract](../../docs/stacks/README.md) for calling,
 
 ## Behavior
 
-| Job             | Runs                                                                 | Does                                                                                                                                                                                                                   |
-| :-------------- | :------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Configure`     | Always                                                               | Resolves the mode (`pr`, `main` or `none`) and whether the event is trusted, and validates the configuration                                                                                                           |
-| `Check`         | Always                                                               | Node repo checks (`yarn install --immutable`, `yarn dedupe --check`, `yarn check`), then `tofu fmt -check -recursive`, `tofu init -backend=false`, `tofu validate` for every root, and `tofu test` with `enable-tests` |
-| `Plan: <root>`  | Trusted pull requests, one job per root affected by the pull request | `tofu plan` per root and one sticky PR comment per root via [terraform-plan-comment](https://github.com/borchero/terraform-plan-comment); a failed or unrenderable plan replaces it with a link to the run             |
-| `Apply: <root>` | Push to `default-branch`                                             | Fresh `tofu plan -out` and `tofu apply` per root in `apply-environment`                                                                                                                                                |
-| `Status`        | Always                                                               | Single required status check, fails when any other job failed or was cancelled                                                                                                                                         |
+| Job             | Runs                                                                                                           | Does                                                                                                                                                                                                                   |
+| :-------------- | :------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Configure`     | Always                                                                                                         | Resolves the mode (`pr`, `main` or `none`) and whether the event is trusted, and validates the configuration                                                                                                           |
+| `Check`         | Always                                                                                                         | Node repo checks (`yarn install --immutable`, `yarn dedupe --check`, `yarn check`), then `tofu fmt -check -recursive`, `tofu init -backend=false`, `tofu validate` for every root, and `tofu test` with `enable-tests` |
+| `Plan: <root>`  | Trusted pull requests, one job per affected root                                                               | `tofu plan` per root and one sticky PR comment per root via [terraform-plan-comment](https://github.com/borchero/terraform-plan-comment); a failed or unrenderable plan replaces it with a link to the run             |
+| `Apply: <root>` | Push to `default-branch`, one job per affected root; `workflow_dispatch` on `default-branch`, one job per root | Fresh `tofu plan -out` and `tofu apply` per root in `apply-environment`                                                                                                                                                |
+| `Status`        | Always                                                                                                         | Single required status check, fails when any other job failed or was cancelled                                                                                                                                         |
 
 - `working-directory` takes patterns, one per line, where `*` matches one path segment and skips dot directories. Every pattern must match a root. Every matching directory with a `*.tf` or `*.tofu` file is a root and gets its own `Plan` and `Apply` job
-- On trusted pull requests, `Configure` runs `tallyrelease affected` through
-  [run-tallyrelease](../../actions/run-tallyrelease/README.md), and only the affected roots get a `Plan`. The
-  repository's `tallyrelease.yaml` is used when present, otherwise a config with only the `terraform` plugin, which
-  discovers every root and local module in the repository. A root is affected when its own files change or a local
-  module it calls changes. A repository config must enable `terraform` for the roots, otherwise every root is planned.
-  A change outside every root and module, such as `.tool-versions`, plans every root. Files read with `file()` or
-  `templatefile()` from outside the root are not detected; add them to the root's `include` in `tallyrelease.yaml`.
-  `Check` and `Apply` always cover every root. The plan comment of a root that is no longer affected after a later push
-  is left as is
+- `Configure` runs `tallyrelease affected` through [run-tallyrelease](../../actions/run-tallyrelease/README.md) on
+  trusted pull requests and pushes to `default-branch`, and only the affected roots get a `Plan` or `Apply`. See
+  [Affected roots](#affected-roots). `Check` always covers every root
 - State and plan files are always encrypted with OpenTofu's `gcp_kms` key provider
 - Optional GitHub token exchange via the token broker, passed as `GITHUB_TOKEN` to the GitHub provider
 - Pull requests from forks and from Dependabot only run `Configure` and `Check`, since they cannot authenticate to GCP
@@ -46,7 +40,7 @@ terraform {
 ## Usage
 
 This is a `workflow_call` workflow, so it can't be triggered directly. Call it from a workflow triggered by
-`pull_request` and `push` (never `pull_request_target`).
+`pull_request` and `push` (never `pull_request_target`), and optionally `workflow_dispatch` to apply every root.
 
 [//]: # "x-release-please-start-major"
 
@@ -79,6 +73,7 @@ on:
     branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions: {}
 
@@ -88,6 +83,7 @@ jobs:
     uses: abinnovision/actions/.github/workflows/workflow.yaml@iac-stack-v1
     permissions:
       contents: read
+      actions: read
       packages: read
       id-token: write
       pull-requests: write
@@ -99,6 +95,12 @@ jobs:
 
 Repositories with several roots list one pattern per line in `working-directory`, for example `tofu/*`, and keep a single caller job (see [Several roots](#several-roots)). Concurrency is owned by the caller.
 
+## Migrating from iac-stack-v1
+
+- Add `actions: read` to the caller job permissions, used to find the last successful push run
+- Pushes to `default-branch` now apply only the affected roots. Set `affected: false` to keep applying every root
+- Optionally add `workflow_dispatch` to the caller triggers to apply every root on demand
+
 ## Migrating from opentofu-stack
 
 - Change the caller tag to `@iac-stack-v1` (previously `@opentofu-stack-v1`) <!-- x-release-please-major -->
@@ -106,6 +108,24 @@ Repositories with several roots list one pattern per line in `working-directory`
 - The Node repo checks now run inside `Check`, so a separate repo checks job can be removed
 
 ## Advanced Configuration
+
+### Affected roots
+
+A root is affected when its own files change or a local module it calls changes. The repository's `tallyrelease.yaml`
+is used when present, otherwise a config with only the `terraform` plugin, which discovers every root and local module
+in the repository. A repository config must enable `terraform` for the roots, otherwise every root is selected.
+
+- Pull requests diff against the merge base with the target branch
+- Pushes diff against the last successful push run of the caller workflow, so a failed apply and a run replaced by a
+  newer pending run are covered by the next push. Without a usable successful run, the push `before` commit is used,
+  and without that, every root is applied
+- A change outside every root and module, such as `.tool-versions`, selects every root
+- Files read with `file()` or `templatefile()` from outside the root are not detected; add them to the root's
+  `include` in `tallyrelease.yaml`
+- The plan comment of a root that is no longer affected after a later push is left as is
+
+Add `workflow_dispatch` to the caller triggers to apply every root on demand, for example to correct drift. Set
+`affected: false` to plan and apply every root on every run.
 
 ### State encryption migration
 
@@ -172,6 +192,7 @@ with:
 | `state-bucket`                   | GCS bucket holding the state.<br>**Default:** Falls back to `vars.FOUNDRY_STATE_BUCKET` if not provided.                                                                                                                                                                                                                                                                                                                                  | No       | _empty_      |
 | `state-key`                      | Full KMS crypto key resource name used to encrypt the state and plan files.<br>**Default:** Falls back to `vars.FOUNDRY_STATE_KEY` if not provided.                                                                                                                                                                                                                                                                                       | No       | _empty_      |
 | `state-prefix`                   | Prefix of the GCS state object, so several roots can share one bucket.<br>`{path}` expands to the root directory and `{name}` to its last segment, the repository name for the root `.`. Expanded prefixes must be unique.<br>A prefix without placeholders is only allowed when `working-directory` matches exactly one root.<br>**Default:** Falls back to the root directory if not provided.<br>**Example:** `{name}`, `infra/{path}` | No       | _empty_      |
+| `affected`                       | Plan on trusted pull requests and apply on pushes to `default-branch` only the roots affected by the change,<br>found with `tallyrelease affected`. Pushes diff against the last successful push run, so a failed apply is<br>retried by the next push. A `workflow_dispatch` run on `default-branch` always applies every root.<br>**Default:** `true`. Set to `false` to plan and apply every root.                                     | No       | `true`       |
 | `default-branch`                 | Branch that triggers the apply job on push.<br>**Default:** `main`                                                                                                                                                                                                                                                                                                                                                                        | No       | `main`       |
 | `apply-environment`              | GitHub environment used by the apply job. Set to an empty string to disable.<br>**Default:** `production`                                                                                                                                                                                                                                                                                                                                 | No       | `production` |
 | `token-broker-url`               | URL of the token broker for OIDC token exchange.<br>**Default:** Falls back to `vars.TOKEN_BROKER_URL` if not provided.                                                                                                                                                                                                                                                                                                                   | No       | _empty_      |
