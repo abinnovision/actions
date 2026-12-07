@@ -424,17 +424,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@commitlint/format@npm:21.2.3":
-  version: 21.2.3
-  resolution: "@commitlint/format@npm:21.2.3"
-  dependencies:
-    "@commitlint/types": "npm:^21.2.3"
-    picocolors: "npm:^1.1.1"
-  checksum: 10/12dfa7849431e1cec4ade6148b306a4f99390dc1bdcf7a630e6049be19db891537414c3f4b7474a63ae4cf425f14ebca0e5ee1a6353abff3772f30ec43920c02
-  languageName: node
-  linkType: hard
-
-"@commitlint/format@npm:^21.3.0":
+"@commitlint/format@npm:21.3.0, @commitlint/format@npm:^21.3.0":
   version: 21.3.0
   resolution: "@commitlint/format@npm:21.3.0"
   dependencies:
@@ -4822,7 +4812,7 @@ __metadata:
     "@actions/core": "npm:^3.0.1"
     "@actions/github": "npm:^9.1.1"
     "@commitlint/execute-rule": "npm:21.0.1"
-    "@commitlint/format": "npm:21.2.3"
+    "@commitlint/format": "npm:21.3.0"
     "@commitlint/lint": "npm:21.2.4"
     "@commitlint/types": "npm:^21.3.0"
     "@vercel/ncc": "npm:^0.45.0"
