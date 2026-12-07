@@ -4824,7 +4824,7 @@ __metadata:
     "@commitlint/execute-rule": "npm:21.0.1"
     "@commitlint/format": "npm:21.2.3"
     "@commitlint/lint": "npm:21.2.4"
-    "@commitlint/types": "npm:^21.2.3"
+    "@commitlint/types": "npm:^21.3.0"
     "@vercel/ncc": "npm:^0.45.0"
     chalk: "npm:^6.0.1"
     conventional-changelog-conventionalcommits: "npm:10.4.1"
