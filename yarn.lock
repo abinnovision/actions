@@ -434,7 +434,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@commitlint/is-ignored@npm:^21.2.3, @commitlint/is-ignored@npm:^21.3.0":
+"@commitlint/is-ignored@npm:^21.3.0":
   version: 21.3.0
   resolution: "@commitlint/is-ignored@npm:21.3.0"
   dependencies:
@@ -444,19 +444,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@commitlint/lint@npm:21.2.4":
-  version: 21.2.4
-  resolution: "@commitlint/lint@npm:21.2.4"
-  dependencies:
-    "@commitlint/is-ignored": "npm:^21.2.3"
-    "@commitlint/parse": "npm:^21.2.3"
-    "@commitlint/rules": "npm:^21.2.4"
-    "@commitlint/types": "npm:^21.2.3"
-  checksum: 10/5589b25344d5a29fda5beb2c6060b498a3bb6e75499d19018e04ab18c6c82d39c84b370ca26284f402cbabc25ffbec10fabfc73a0653b936636be82cf9fc9725
-  languageName: node
-  linkType: hard
-
-"@commitlint/lint@npm:^21.3.0":
+"@commitlint/lint@npm:21.3.0, @commitlint/lint@npm:^21.3.0":
   version: 21.3.0
   resolution: "@commitlint/lint@npm:21.3.0"
   dependencies:
@@ -492,7 +480,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@commitlint/parse@npm:^21.2.3, @commitlint/parse@npm:^21.3.0":
+"@commitlint/parse@npm:^21.3.0":
   version: 21.3.0
   resolution: "@commitlint/parse@npm:21.3.0"
   dependencies:
@@ -528,7 +516,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@commitlint/rules@npm:^21.2.4, @commitlint/rules@npm:^21.3.0":
+"@commitlint/rules@npm:^21.3.0":
   version: 21.3.0
   resolution: "@commitlint/rules@npm:21.3.0"
   dependencies:
@@ -556,7 +544,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@commitlint/types@npm:^21.2.3, @commitlint/types@npm:^21.3.0":
+"@commitlint/types@npm:^21.3.0":
   version: 21.3.0
   resolution: "@commitlint/types@npm:21.3.0"
   dependencies:
@@ -4813,7 +4801,7 @@ __metadata:
     "@actions/github": "npm:^9.1.1"
     "@commitlint/execute-rule": "npm:21.0.1"
     "@commitlint/format": "npm:21.3.0"
-    "@commitlint/lint": "npm:21.2.4"
+    "@commitlint/lint": "npm:21.3.0"
     "@commitlint/types": "npm:^21.3.0"
     "@vercel/ncc": "npm:^0.45.0"
     chalk: "npm:^6.0.1"
