@@ -969,7 +969,7 @@ __metadata:
     "@actions/tool-cache": "npm:^4.0.0"
     "@types/semver": "npm:^7.8.0"
     eslint: "npm:^10.16.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     semver: "npm:^7.8.6"
     typescript: "npm:^6.0.3"
   languageName: unknown
@@ -2095,7 +2095,7 @@ __metadata:
     husky: "npm:^9.1.7"
     js-yaml: "npm:^5.5.0"
     lint-staged: "npm:^17.6.3"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     sort-package-json: "npm:^4.1.0"
     tablemark: "npm:^4.1.0"
     tsx: "npm:^4.23.15"
@@ -2206,7 +2206,7 @@ __metadata:
     "@abinnovision/prettier-config": "npm:^2.2.0"
     evaluate-event: "workspace:^"
     exchange-github-token: "workspace:^"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     run-tallyrelease: "workspace:^"
     setup-tools: "workspace:^"
   languageName: unknown
@@ -3153,7 +3153,7 @@ __metadata:
     "@types/node": "npm:^26.6.11"
     "@vercel/ncc": "npm:^0.45.0"
     eslint: "npm:^10.16.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     typescript: "npm:^6.0.3"
     vite: "npm:^8.4.1"
     vitest: "npm:^5.1.2"
@@ -3178,7 +3178,7 @@ __metadata:
     "@internal/action-tool-installer": "workspace:^"
     "@vercel/ncc": "npm:^0.45.0"
     eslint: "npm:^10.16.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     typescript: "npm:^6.0.3"
   languageName: unknown
   linkType: soft
@@ -3396,7 +3396,7 @@ __metadata:
     "@abinnovision/prettier-config": "npm:^2.2.0"
     evaluate-event: "workspace:^"
     match-paths: "workspace:^"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     run-tallyrelease: "workspace:^"
     setup-oidc-token-cli: "workspace:^"
     setup-tools: "workspace:^"
@@ -3410,7 +3410,7 @@ __metadata:
     "@abinnovision/prettier-config": "npm:^2.2.0"
     exchange-github-token: "workspace:^"
     match-paths: "workspace:^"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     setup-gcp: "workspace:^"
     setup-tools: "workspace:^"
   languageName: unknown
@@ -3595,7 +3595,7 @@ __metadata:
     evaluate-event: "workspace:^"
     exchange-github-token: "workspace:^"
     match-paths: "workspace:^"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     run-tallyrelease: "workspace:^"
     setup-gcp: "workspace:^"
     setup-tools: "workspace:^"
@@ -4079,7 +4079,7 @@ __metadata:
     "@vercel/ncc": "npm:^0.45.0"
     eslint: "npm:^10.16.0"
     picomatch: "npm:^4.0.7"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     typescript: "npm:^6.0.3"
     vite: "npm:^8.4.1"
     vitest: "npm:^5.1.2"
@@ -4473,7 +4473,7 @@ __metadata:
   dependencies:
     "@abinnovision/prettier-config": "npm:^2.2.0"
     exchange-github-token: "workspace:^"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     run-release-please: "workspace:^"
     setup-gcp: "workspace:^"
     setup-tools: "workspace:^"
@@ -4498,12 +4498,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prettier@npm:^3.10.1":
-  version: 3.10.1
-  resolution: "prettier@npm:3.10.1"
+"prettier@npm:^3.10.2":
+  version: 3.10.2
+  resolution: "prettier@npm:3.10.2"
   bin:
     prettier: bin/prettier.cjs
-  checksum: 10/ab4fc7bbee5823eb99200f89172e1dc360a8225facc19db336f30aa4e089bd8576f141ca8e129ce6ce850f1d7beb4d6e8b7630c2522b3b2fdc62330114f828b2
+  checksum: 10/c8fcdb1d94dcbd1c1b5a3b78b4a40ddc7b449b67859210e1b4ee4892bb50d328842f6b917ae63592bb98fb1e53a067ab27eeb77ef740e807546c00508b312111
   languageName: node
   linkType: hard
 
@@ -4519,7 +4519,7 @@ __metadata:
   resolution: "publish-linear@workspace:workflows/publish-linear"
   dependencies:
     "@abinnovision/prettier-config": "npm:^2.2.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
   languageName: unknown
   linkType: soft
 
@@ -4528,7 +4528,7 @@ __metadata:
   resolution: "publish-npm@workspace:workflows/publish-npm"
   dependencies:
     "@abinnovision/prettier-config": "npm:^2.2.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
   languageName: unknown
   linkType: soft
 
@@ -4538,7 +4538,7 @@ __metadata:
   dependencies:
     "@abinnovision/prettier-config": "npm:^2.2.0"
     exchange-github-token: "workspace:^"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     setup-gcp: "workspace:^"
   languageName: unknown
   linkType: soft
@@ -4829,7 +4829,7 @@ __metadata:
     chalk: "npm:^6.0.1"
     conventional-changelog-conventionalcommits: "npm:10.4.1"
     eslint: "npm:^10.16.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     typescript: "npm:^6.0.3"
   languageName: unknown
   linkType: soft
@@ -4845,7 +4845,7 @@ __metadata:
     "@types/semver": "npm:^7.8.0"
     "@vercel/ncc": "npm:^0.45.0"
     eslint: "npm:^10.16.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     release-please: "patch:release-please@npm%3A17.2.1#~/.yarn/patches/release-please-npm-17.2.1-b0a2026871.patch"
     semver: "npm:^7.8.6"
     typescript: "npm:^6.0.3"
@@ -4863,7 +4863,7 @@ __metadata:
     "@types/node": "npm:^26.6.11"
     "@vercel/ncc": "npm:^0.45.0"
     eslint: "npm:^10.16.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     typescript: "npm:^6.0.3"
     vite: "npm:^8.4.1"
     vitest: "npm:^5.1.2"
@@ -4893,7 +4893,7 @@ __metadata:
   resolution: "setup-gcp@workspace:actions/setup-gcp"
   dependencies:
     "@abinnovision/prettier-config": "npm:^2.2.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
   languageName: unknown
   linkType: soft
 
@@ -4908,7 +4908,7 @@ __metadata:
     "@internal/action-tool-installer": "workspace:^"
     "@vercel/ncc": "npm:^0.45.0"
     eslint: "npm:^10.16.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     typescript: "npm:^6.0.3"
   languageName: unknown
   linkType: soft
@@ -4918,7 +4918,7 @@ __metadata:
   resolution: "setup-node@workspace:actions/setup-node"
   dependencies:
     "@abinnovision/prettier-config": "npm:^2.2.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
   languageName: unknown
   linkType: soft
 
@@ -4933,7 +4933,7 @@ __metadata:
     "@internal/action-tool-installer": "workspace:^"
     "@vercel/ncc": "npm:^0.45.0"
     eslint: "npm:^10.16.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     typescript: "npm:^6.0.3"
   languageName: unknown
   linkType: soft
@@ -4943,7 +4943,7 @@ __metadata:
   resolution: "setup-tools@workspace:actions/setup-tools"
   dependencies:
     "@abinnovision/prettier-config": "npm:^2.2.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
   languageName: unknown
   linkType: soft
 
@@ -5220,7 +5220,7 @@ __metadata:
   resolution: "triage-dependabot-pr@workspace:actions/triage-dependabot-pr"
   dependencies:
     "@abinnovision/prettier-config": "npm:^2.2.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
   languageName: unknown
   linkType: soft
 
