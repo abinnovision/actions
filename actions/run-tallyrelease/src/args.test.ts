@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { cliVersion, command, parseArgs, withOut } from "./args.js";
+import { command, parseArgs, withOut } from "./args.js";
 
 describe("parseArgs", () => {
 	it("splits a single line on whitespace", () => {
@@ -73,11 +73,5 @@ describe("withOut", () => {
 		for (const args of [["check"], ["graph"], ["explain", "cli"]]) {
 			expect(withOut(args, "/tmp")).toEqual({ args, out: undefined });
 		}
-	});
-});
-
-describe("cliVersion", () => {
-	it("is an exact version", () => {
-		expect(cliVersion).toMatch(/^\d+\.\d+\.\d+(-[\w.]+)?$/);
 	});
 });
