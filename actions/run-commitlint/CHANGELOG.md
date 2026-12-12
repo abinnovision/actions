@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.8](https://github.com/abinnovision/actions/compare/run-commitlint-source-v1.3.7...run-commitlint-source-v1.3.8) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump @commitlint/format from 21.2.3 to 21.3.0 ([#769](https://github.com/abinnovision/actions/issues/769)) ([55a72dc](https://github.com/abinnovision/actions/commit/55a72dc13d8f80f9bde1672d4115631efd27e99c))
+* **deps:** bump @commitlint/lint from 21.2.4 to 21.3.0 ([#773](https://github.com/abinnovision/actions/issues/773)) ([e30e6c6](https://github.com/abinnovision/actions/commit/e30e6c62942441d1baf3ff20e1fbf01093591449))
+
 ## [1.3.7](https://github.com/abinnovision/actions/compare/run-commitlint-source-v1.3.6...run-commitlint-source-v1.3.7) (2026-11-08)
 
 

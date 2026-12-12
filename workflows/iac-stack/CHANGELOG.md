@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.1](https://github.com/abinnovision/actions/compare/iac-stack-source-v2.0.0...iac-stack-source-v2.0.1) (2026-12-12)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * run-tallyrelease bumped to 0.9.0
+
 ## [2.0.0](https://github.com/abinnovision/actions/compare/iac-stack-source-v1.5.0...iac-stack-source-v2.0.0) (2026-12-06)
 
 
