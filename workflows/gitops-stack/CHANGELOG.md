@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.3.1](https://github.com/abinnovision/actions/compare/gitops-stack-source-v2.3.0...gitops-stack-source-v2.3.1) (2026-12-12)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * run-tallyrelease bumped to 0.9.0
+
 ## [2.3.0](https://github.com/abinnovision/actions/compare/gitops-stack-source-v2.2.4...gitops-stack-source-v2.3.0) (2026-11-21)
 
 

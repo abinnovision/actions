@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/abinnovision/actions/compare/run-tallyrelease-source-v0.8.1...run-tallyrelease-source-v0.9.0) (2026-12-12)
+
+
+### Features
+
+* **run-tallyrelease:** install the tallyrelease CLI at runtime ([#774](https://github.com/abinnovision/actions/issues/774)) ([0796f4e](https://github.com/abinnovision/actions/commit/0796f4e1a817ef586fba73f0714cea9a7493dd9c))
+
 ## [0.8.1](https://github.com/abinnovision/actions/compare/run-tallyrelease-source-v0.8.0...run-tallyrelease-source-v0.8.1) (2026-11-19)
 
 
