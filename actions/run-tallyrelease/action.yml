@@ -1,8 +1,12 @@
 name: Run tallyrelease
 author: "abi group GmbH"
 description: |
-  (Beta) Runs the bundled tallyrelease CLI. The repository needs a tallyrelease.yaml.
+  (Beta) Installs and runs the tallyrelease CLI. The repository needs a tallyrelease.yaml.
 inputs:
+  version:
+    description: "Version of `@tallyrelease/cli` to install: an exact version, a range or a dist-tag. The default covers every CLI release this action supports. The resolved version is cached. Needs `npm` on `PATH`."
+    required: false
+    default: ">=0.8.0 <1.0.0"
   args:
     description: "CLI arguments, for example `affected --github-output`. Split on whitespace, or one argument per line when the value has several lines. Global flags such as `--cwd` and `--config` go here too."
     required: true
@@ -32,7 +36,7 @@ outputs:
   base-source:
     description: "Where the build base came from. Written by `affected --github-output`."
   cli-version:
-    description: "Version of the bundled `@tallyrelease/cli`."
+    description: "Version of the installed `@tallyrelease/cli`."
 runs:
   using: node24
   main: dist/index.js

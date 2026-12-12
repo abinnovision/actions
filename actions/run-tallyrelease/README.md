@@ -1,9 +1,12 @@
 # run-tallyrelease
 
-(Beta) Runs the bundled tallyrelease CLI. The repository needs a tallyrelease.yaml.
+(Beta) Installs and runs the tallyrelease CLI. The repository needs a tallyrelease.yaml.
 
-This action is in beta. It bundles a fixed version of `@tallyrelease/cli`, so a CLI update is
-shipped as a new release of the action.
+This action is in beta. It installs `@tallyrelease/cli` with npm at runtime, so a CLI update needs
+no new release of the action. By default it installs the latest CLI release within
+`>=0.8.0 <1.0.0`, the versions this action supports. To pin or roll back, set `version` to an exact
+version, a range or a dist-tag. The resolved version is cached. `npm` must be on `PATH`; jobs that
+run in a `container:` need npm in the image.
 
 `affected`, `plan`, `run` and `version` need the full history (`fetch-depth: 0`, optionally with
 `filter: blob:none`). `affected` and `plan` on push and schedule also need the `actions: read`
@@ -143,10 +146,11 @@ This action can be used with different version ranges. The following ranges are 
 
 ## Inputs
 
-| Input   | Description                                                                                                                                                                                                                     | Required | Default               |
-| :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------- | :-------------------- |
-| `args`  | CLI arguments, for example `affected --github-output`. Split on whitespace, or one argument per line when the value has several lines. Global flags such as `--cwd` and `--config` go here too.                                 | Yes      |                       |
-| `token` | Token exposed to the CLI as `GITHUB_TOKEN`, used to look up the last successful workflow run, and by `run` for release PRs and tags. `run` needs `contents: write`, `pull-requests: write`, `issues: read` and `actions: read`. | No       | `${{ github.token }}` |
+| Input     | Description                                                                                                                                                                                                                     | Required | Default               |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------- | :-------------------- |
+| `version` | Version of `@tallyrelease/cli` to install: an exact version, a range or a dist-tag. The default covers every CLI release this action supports. The resolved version is cached. Needs `npm` on `PATH`.                           | No       | `>=0.8.0 <1.0.0`      |
+| `args`    | CLI arguments, for example `affected --github-output`. Split on whitespace, or one argument per line when the value has several lines. Global flags such as `--cwd` and `--config` go here too.                                 | Yes      |                       |
+| `token`   | Token exposed to the CLI as `GITHUB_TOKEN`, used to look up the last successful workflow run, and by `run` for release PRs and tags. `run` needs `contents: write`, `pull-requests: write`, `issues: read` and `actions: read`. | No       | `${{ github.token }}` |
 
 ## Outputs
 
@@ -162,4 +166,4 @@ This action can be used with different version ranges. The following ranges are 
 | `all`            | `true` when every unit is built. Written by `affected --github-output`.                                                                                                                                                                                                                                                                                                                                                                     |
 | `base`           | Build base sha, empty when there is none. Written by `affected --github-output`.                                                                                                                                                                                                                                                                                                                                                            |
 | `base-source`    | Where the build base came from. Written by `affected --github-output`.                                                                                                                                                                                                                                                                                                                                                                      |
-| `cli-version`    | Version of the bundled `@tallyrelease/cli`.                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `cli-version`    | Version of the installed `@tallyrelease/cli`.                                                                                                                                                                                                                                                                                                                                                                                               |

@@ -2,8 +2,11 @@
 
 {{description}}
 
-This action is in beta. It bundles a fixed version of `@tallyrelease/cli`, so a CLI update is
-shipped as a new release of the action.
+This action is in beta. It installs `@tallyrelease/cli` with npm at runtime, so a CLI update needs
+no new release of the action. By default it installs the latest CLI release within
+`>=0.8.0 <1.0.0`, the versions this action supports. To pin or roll back, set `version` to an exact
+version, a range or a dist-tag. The resolved version is cached. `npm` must be on `PATH`; jobs that
+run in a `container:` need npm in the image.
 
 `affected`, `plan`, `run` and `version` need the full history (`fetch-depth: 0`, optionally with
 `filter: blob:none`). `affected` and `plan` on push and schedule also need the `actions: read`

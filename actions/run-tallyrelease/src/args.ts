@@ -1,5 +1,3 @@
-import pkg from "../package.json";
-
 /** Global flags that take a separate value. */
 const GLOBAL_VALUE_FLAGS = new Set([
 	"--cwd",
@@ -25,11 +23,6 @@ export function command(args: string[]): string | undefined {
 	}
 	return undefined;
 }
-
-/**
- * The bundled `@tallyrelease/cli` version. The dependency is pinned exactly, so the pin is the version.
- */
-export const cliVersion = pkg.dependencies["@tallyrelease/cli"];
 
 /**
  * Splits the `args` input. With a newline, every non-empty trimmed line is one argument;
