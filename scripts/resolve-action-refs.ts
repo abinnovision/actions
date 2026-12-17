@@ -87,9 +87,7 @@ function discoverInternalPackages(workspaceRoot: string): Set<string> {
 			if (!entry.isDirectory()) continue;
 			const pkgPath = path.join(base, entry.name, "package.json");
 			if (fs.existsSync(pkgPath)) {
-				const pkg = JSON.parse(
-					fs.readFileSync(pkgPath, "utf8"),
-				) as PackageJson;
+				const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8")) as PackageJson;
 				names.add(pkg.name);
 			}
 		}
@@ -114,7 +112,7 @@ function main() {
 
 	const internalNames = discoverInternalPackages(workspaceRoot);
 	const allDeps = pkgJson.dependencies ?? {};
-	const actionDepNames = Object.keys(allDeps).filter(name =>
+	const actionDepNames = Object.keys(allDeps).filter((name) =>
 		internalNames.has(name),
 	);
 
@@ -126,7 +124,7 @@ function main() {
 	}
 
 	// Resolve each dependency's version and tag from workspace
-	const resolvedDeps = actionDepNames.map(name => {
+	const resolvedDeps = actionDepNames.map((name) => {
 		const depPkg = findPackageInWorkspace(workspaceRoot, name);
 		return { name, version: depPkg.version, tag: `v${depPkg.version}` };
 	});
@@ -159,10 +157,7 @@ function main() {
 			const matches = content.match(pattern);
 			if (matches) {
 				usedDeps.add(dep.name);
-				content = content.replace(
-					pattern,
-					`$1@${dep.name}-${dep.tag}`,
-				);
+				content = content.replace(pattern, `$1@${dep.name}-${dep.tag}`);
 				totalReplacements += matches.length;
 				modified = true;
 			}

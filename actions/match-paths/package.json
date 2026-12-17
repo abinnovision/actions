@@ -22,16 +22,7 @@
 		"format:fix": "prettier --write 'src/**/*.{ts,js}' '*.{md,json,json5,yaml,yml}'",
 		"lint:check": "eslint 'src/**/*.{ts,js}'",
 		"lint:fix": "eslint --fix 'src/**/*.{ts,js}'",
-		"test": "vitest run"
-	},
-	"lint-staged": {
-		"src/**/*.{ts,js}": [
-			"prettier --write",
-			"eslint --fix"
-		],
-		"*.{md,json,json5,yaml,yml}": [
-			"prettier --write"
-		]
+		"test-unit": "vitest run"
 	},
 	"prettier": "@abinnovision/prettier-config",
 	"dependencies": {

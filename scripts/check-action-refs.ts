@@ -14,9 +14,7 @@ interface PackageJson {
 /**
  * Discovers all internal package names and their versions from workspace directories.
  */
-function discoverInternalPackages(
-	rootDir: string,
-): Map<string, string> {
+function discoverInternalPackages(rootDir: string): Map<string, string> {
 	const packages = new Map<string, string>();
 
 	for (const dir of ["actions", "workflows"]) {
@@ -27,9 +25,7 @@ function discoverInternalPackages(
 			if (!entry.isDirectory()) continue;
 			const pkgPath = path.join(base, entry.name, "package.json");
 			if (fs.existsSync(pkgPath)) {
-				const pkg = JSON.parse(
-					fs.readFileSync(pkgPath, "utf8"),
-				) as PackageJson;
+				const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8")) as PackageJson;
 				packages.set(pkg.name, pkg.version);
 			}
 		}
@@ -127,9 +123,7 @@ function main() {
 		console.error(
 			"\nAll internal action references must use '-dev' tags in source files.",
 		);
-		console.error(
-			"Version pinning happens automatically during publish.",
-		);
+		console.error("Version pinning happens automatically during publish.");
 		console.error(
 			"Published packages must declare internal deps in 'dependencies' in package.json.",
 		);
