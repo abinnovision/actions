@@ -17,11 +17,6 @@
 		"format:check": "prettier --check '*.{md,json,json5,yaml,yml}'",
 		"format:fix": "prettier --write '*.{md,json,json5,yaml,yml}'"
 	},
-	"lint-staged": {
-		"*.{json,json5,yaml,yml,md}": [
-			"prettier --write"
-		]
-	},
 	"prettier": "@abinnovision/prettier-config",
 	"devDependencies": {
 		"@abinnovision/prettier-config": "^2.2.0",

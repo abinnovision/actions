@@ -60,14 +60,17 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: ${{ needs.configure.outputs.commit-sha }}
-      - name: Setup Node
-        uses: abinnovision/actions@setup-node-dev
+      # Installs Node.js and hk from .config/mise.toml.
+      - name: Setup tools
+        uses: abinnovision/actions@setup-tools-dev
       - name: Install dependencies
         run: yarn install --immutable
       - name: Check (lint & format)
         run: yarn check
       - name: Build
         run: yarn build
+      - name: Test
+        run: yarn test-unit
       - name: Check README
         run: |
           yarn readme:generate
@@ -167,8 +170,9 @@ jobs:
           token: ${{ steps.token.outputs.token }}
           # Catch-up releases are built from their release commits.
           fetch-depth: 0
-      - name: Setup Node
-        uses: abinnovision/actions@setup-node-dev
+      # Installs Node.js and hk from .config/mise.toml.
+      - name: Setup tools
+        uses: abinnovision/actions@setup-tools-dev
       - name: Install dependencies
         run: yarn install --immutable
       - name: Build

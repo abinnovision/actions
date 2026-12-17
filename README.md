@@ -67,6 +67,9 @@ The following version ranges are available:
 
 Here are a few guides when working on the existing actions or creating new actions.
 
+Run `mise install` and `mise run setup-dev` once per checkout. This installs the toolchain from `.config/mise.toml`,
+the dependencies and the git hooks from `.config/hk.pkl`.
+
 ### Naming guideline
 
 When deciding on the name of a new action, keep the following in mind:
@@ -78,8 +81,7 @@ When deciding on the name of a new action, keep the following in mind:
 ### Conventional commits
 
 All commit messages must follow the [Conventional Commits](https://www.conventionalcommits.org/) specification.
-Commit messages are validated by [commitlint](https://commitlint.js.org/) in CI. Version bumps are derived from commit
-types:
+Commit messages are validated by the `commit-msg` hook and in CI. Version bumps are derived from commit types:
 
 | Commit type                  | Version bump |
 | ---------------------------- | ------------ |
