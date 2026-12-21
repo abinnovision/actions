@@ -23,7 +23,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v6
-      - uses: abinnovision/actions@triage-dependabot-pr-v1
+      - uses: abinnovision/actions@{{name}}-v{{version.major}}
 ```
 
 > **Note:** The `if` condition is optional. The action includes a built-in
