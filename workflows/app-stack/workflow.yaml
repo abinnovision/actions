@@ -343,15 +343,23 @@ jobs:
           fi
 
       # After install, which recreates the root node_modules. The tools key their entries by file content, so any
-      # earlier entry is safe to restore.
+      # earlier entry is safe to restore. Saved on the default branch only, like the setup-tools caches.
       - name: Cache tool caches
+        if: github.ref == format('refs/heads/{0}', inputs.default-branch)
         uses: actions/cache@v6
         with:
-          path: |
+          path: &tool-cache-paths |
             node_modules/.cache
             */*/node_modules/.cache
             !node_modules/*/node_modules/.cache
             */*/.next/cache
+          key: app-stack-tools-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
+          restore-keys: app-stack-tools-${{ runner.os }}-${{ runner.arch }}-
+      - name: Restore tool caches
+        if: github.ref != format('refs/heads/{0}', inputs.default-branch)
+        uses: actions/cache/restore@v6
+        with:
+          path: *tool-cache-paths
           key: app-stack-tools-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
           restore-keys: app-stack-tools-${{ runner.os }}-${{ runner.arch }}-
       - name: Check dependencies

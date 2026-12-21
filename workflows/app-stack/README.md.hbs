@@ -181,7 +181,7 @@ Your root `package.json` must define:
 `build` compiles every workspace and `check` runs linting and formatting.
 
 `Check` keeps `node_modules/.cache` of the root and of each workspace (`<dir>/<name>`), plus
-`.next/cache`, between runs. Point tool caches there to skip unchanged files when turbo misses:
+`.next/cache`, between runs: saved on the default branch, restored everywhere. Point tool caches there to skip unchanged files when turbo misses:
 `prettier --cache --cache-strategy content` and `tsc --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo`.
 Leave `eslint --cache` off with type-aware rules: it does not re-lint a file when a type it imports changes.
 
