@@ -2,24 +2,13 @@ name: Setup GCP
 author: "abi group GmbH"
 description: |
   Setup for the Google Cloud Platform. This uses the opinionated way of AB Innovision.
-  Authenticates either through the GCP_AUTH variable (service account) or directly
-  through a Workload Identity Federation provider.
+  Authenticates through a Workload Identity Federation provider.
 inputs:
-  auth:
-    description: |-
-      Deprecated: use "workload-identity-provider".
-      The "GCP_AUTH" variable, authenticating as a service account.
-      Mutually exclusive with "workload-identity-provider".
-    required: false
-    default: ""
-    deprecationMessage: "The 'auth' input is deprecated; use 'workload-identity-provider' instead."
   workload-identity-provider:
     description: |-
       Full Workload Identity Federation provider resource name.
-      Authenticates directly as the repository without a service account.
-      Mutually exclusive with "auth".
-    required: false
-    default: ""
+      Authenticates directly as the repository unless "override-service-account" is set.
+    required: true
   token_format:
     required: false
     default: ""
@@ -42,8 +31,8 @@ inputs:
     required: false
     default: ""
     description: |-
-      Overrides the default service account used for the GCP authentication which is provided through the
-      "auth" input. This is useful when the default service account is not the one you want to use.
+      Service account to impersonate through the Workload Identity Federation provider.
+      Required when "token_format" is set.
   install-components:
     required: false
     default: ""
@@ -85,33 +74,12 @@ outputs:
 runs:
   using: composite
   steps:
-    - id: prepare
-      name: "Prepare"
-      shell: bash
-      env:
-        AUTH: ${{ inputs.auth }}
-        WORKLOAD_IDENTITY_PROVIDER: ${{ inputs.workload-identity-provider }}
-      run: |
-        if [[ -n "$AUTH" && -n "$WORKLOAD_IDENTITY_PROVIDER" ]] || [[ -z "$AUTH" && -z "$WORKLOAD_IDENTITY_PROVIDER" ]]; then
-          echo "::error::Exactly one of 'auth' or 'workload-identity-provider' must be set"
-          exit 1
-        fi
-
-        if [[ -n "$AUTH" ]]; then
-          echo "::warning::The 'auth' input is deprecated; use 'workload-identity-provider' instead."
-          DECODED=$(echo "$AUTH" | base64 --decode)
-          echo "GCP_SERVICE_ACCOUNT=$(echo "$DECODED" | jq -cr ".serviceAccount")" >> $GITHUB_ENV
-          echo "GCP_WORKLOAD_IDENTITY_PROVIDER=$(echo "$DECODED" | jq -cr ".workloadIdentityProvider")" >> $GITHUB_ENV
-        else
-          echo "GCP_SERVICE_ACCOUNT=" >> $GITHUB_ENV
-          echo "GCP_WORKLOAD_IDENTITY_PROVIDER=$WORKLOAD_IDENTITY_PROVIDER" >> $GITHUB_ENV
-        fi
     - id: auth
       name: "Authenticate"
       uses: google-github-actions/auth@v3
       with:
-        workload_identity_provider: ${{ env.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-        service_account: ${{ inputs.override-service-account != '' && inputs.override-service-account || env.GCP_SERVICE_ACCOUNT }}
+        workload_identity_provider: ${{ inputs.workload-identity-provider }}
+        service_account: ${{ inputs.override-service-account }}
         token_format: ${{ inputs.token_format }}
         delegates: ${{ inputs.delegates }}
         export_environment_variables: true
