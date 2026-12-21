@@ -4114,19 +4114,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"polyglot-monorepo-stack@workspace:workflows/polyglot-monorepo-stack":
-  version: 0.0.0-use.local
-  resolution: "polyglot-monorepo-stack@workspace:workflows/polyglot-monorepo-stack"
-  dependencies:
-    "@abinnovision/prettier-config": "npm:^2.2.0"
-    exchange-github-token: "workspace:^"
-    prettier: "npm:^3.10.3"
-    run-release-please: "workspace:^"
-    setup-gcp: "workspace:^"
-    setup-tools: "workspace:^"
-  languageName: unknown
-  linkType: soft
-
 "postcss@npm:^8.5.35":
   version: 8.5.35
   resolution: "postcss@npm:8.5.35"
@@ -4460,7 +4447,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"run-release-please@workspace:^, run-release-please@workspace:actions/run-release-please":
+"run-release-please@workspace:actions/run-release-please":
   version: 0.0.0-use.local
   resolution: "run-release-please@workspace:actions/run-release-please"
   dependencies:

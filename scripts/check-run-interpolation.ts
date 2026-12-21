@@ -34,10 +34,7 @@ function collectSteps(doc: YamlDocument): [string, Step[]][] {
 }
 
 // Files that are exempt until they are migrated or removed.
-const EXEMPT_FILES = new Set([
-	"actions/setup-node/action.yml",
-	"workflows/polyglot-monorepo-stack/workflow.yaml",
-]);
+const EXEMPT_FILES = new Set(["actions/setup-node/action.yml"]);
 
 function main() {
 	const rootDir = process.cwd();

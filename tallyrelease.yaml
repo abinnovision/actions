@@ -102,12 +102,6 @@ units:
         pattern: "@{id}-v{major}"
       - file: workflows/iac-stack/README.md
         pattern: "@{id}-v{version}"
-  workflows/polyglot-monorepo-stack:
-    versionFiles:
-      - file: workflows/polyglot-monorepo-stack/README.md
-        pattern: "@{id}-v{major}"
-      - file: workflows/polyglot-monorepo-stack/README.md
-        pattern: "@{id}-v{version}"
   workflows/publish-linear:
     versionFiles:
       - file: workflows/publish-linear/README.md
