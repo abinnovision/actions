@@ -178,7 +178,14 @@ Your root `package.json` must define:
 }
 ```
 
-`build` compiles every workspace and `check` runs linting and formatting. Each entry in `test-types`
+`build` compiles every workspace and `check` runs linting and formatting.
+
+`Check` keeps `node_modules/.cache` of the root and of each workspace (`<dir>/<name>`), plus
+`.next/cache`, between runs. Point tool caches there to skip unchanged files when turbo misses:
+`prettier --cache --cache-strategy content` and `tsc --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo`.
+Leave `eslint --cache` off with type-aware rules: it does not re-lint a file when a type it imports changes.
+
+Each entry in `test-types`
 needs a matching `test-<type>` script, so enabling `test-types: unit,integration` requires both
 `test-unit` and `test-integration`.
 
