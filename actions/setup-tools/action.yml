@@ -16,6 +16,10 @@ inputs:
     description: "Token for the GitHub Packages registry (used when Node.js is installed)"
     required: false
     default: ${{ github.token }}
+  cache-save:
+    description: "When to save the caches: `default-branch` (runs on the repository's default branch), `always` or `never`. Runs that do not save restore the newest entry when the exact key is missing."
+    required: false
+    default: "default-branch"
 
 outputs:
   versions:
@@ -30,15 +34,27 @@ runs:
       shell: bash
       env:
         TOOL_VERSIONS_FILE: ${{ inputs.tool-versions-file }}
+        CACHE_SAVE: ${{ inputs.cache-save }}
+        DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
       run: |
         dir="$(dirname "$TOOL_VERSIONS_FILE")"
         if [ ! -d "$dir" ]; then
           echo "::error::Directory '$dir' not found"
           exit 1
         fi
+        case "$CACHE_SAVE" in
+          always) save=true ;;
+          never) save=false ;;
+          default-branch) [ -n "$DEFAULT_BRANCH" ] && [ "$GITHUB_REF" = "refs/heads/$DEFAULT_BRANCH" ] && save=true || save=false ;;
+          *)
+            echo "::error::Invalid cache-save '$CACHE_SAVE': expected 'default-branch', 'always' or 'never'"
+            exit 1
+            ;;
+        esac
         {
           echo "working-directory=$dir"
           echo "filename=$(basename "$TOOL_VERSIONS_FILE")"
+          echo "cache-save=$save"
         } >> "$GITHUB_OUTPUT"
 
     - id: mise
@@ -51,6 +67,7 @@ runs:
         version: 2026.10.9
         working_directory: ${{ steps.prepare.outputs.working-directory }}
         add_shims_to_path: "false"
+        cache_save: ${{ steps.prepare.outputs.cache-save }}
         # Save in the post step so tools installed by later steps are cached too.
         cache_save_post: "true"
 
@@ -101,12 +118,21 @@ runs:
           echo "yarn-cache=$(yarn config get cacheFolder)" >> "$GITHUB_OUTPUT"
         fi
 
+    # Saving runs restore the exact key only, so a changed lock file starts a fresh cache instead of growing an old one.
     - name: "Cache yarn"
-      if: steps.node.outputs.yarn-cache != ''
+      if: steps.node.outputs.yarn-cache != '' && steps.prepare.outputs.cache-save == 'true'
       uses: actions/cache@v6
       with:
         path: ${{ steps.node.outputs.yarn-cache }}
         key: setup-tools-yarn-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('yarn.lock') }}
+
+    - name: "Restore yarn cache"
+      if: steps.node.outputs.yarn-cache != '' && steps.prepare.outputs.cache-save != 'true'
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ steps.node.outputs.yarn-cache }}
+        key: setup-tools-yarn-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('yarn.lock') }}
+        restore-keys: setup-tools-yarn-${{ runner.os }}-${{ runner.arch }}-
 
     - name: "Setup Turbo cache"
       if: steps.mise.outputs.node != '' && hashFiles('turbo.json') != ''
@@ -134,7 +160,7 @@ runs:
         fi
 
     - name: "Cache Go modules and build"
-      if: steps.paths.outputs.go-mod-cache != ''
+      if: steps.paths.outputs.go-mod-cache != '' && steps.prepare.outputs.cache-save == 'true'
       uses: actions/cache@v6
       with:
         path: |
@@ -142,9 +168,27 @@ runs:
           ${{ steps.paths.outputs.go-build-cache }}
         key: setup-tools-go-${{ runner.os }}-${{ runner.arch }}-${{ steps.mise.outputs.go }}-${{ hashFiles('**/go.sum') }}
 
+    - name: "Restore Go modules and build"
+      if: steps.paths.outputs.go-mod-cache != '' && steps.prepare.outputs.cache-save != 'true'
+      uses: actions/cache/restore@v6
+      with:
+        path: |
+          ${{ steps.paths.outputs.go-mod-cache }}
+          ${{ steps.paths.outputs.go-build-cache }}
+        key: setup-tools-go-${{ runner.os }}-${{ runner.arch }}-${{ steps.mise.outputs.go }}-${{ hashFiles('**/go.sum') }}
+        restore-keys: setup-tools-go-${{ runner.os }}-${{ runner.arch }}-${{ steps.mise.outputs.go }}-
+
     - name: "Cache uv"
-      if: steps.paths.outputs.uv-cache != ''
+      if: steps.paths.outputs.uv-cache != '' && steps.prepare.outputs.cache-save == 'true'
       uses: actions/cache@v6
       with:
         path: ${{ steps.paths.outputs.uv-cache }}
         key: setup-tools-uv-${{ runner.os }}-${{ runner.arch }}-${{ steps.mise.outputs.python }}-${{ hashFiles('**/uv.lock') }}
+
+    - name: "Restore uv cache"
+      if: steps.paths.outputs.uv-cache != '' && steps.prepare.outputs.cache-save != 'true'
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ steps.paths.outputs.uv-cache }}
+        key: setup-tools-uv-${{ runner.os }}-${{ runner.arch }}-${{ steps.mise.outputs.python }}-${{ hashFiles('**/uv.lock') }}
+        restore-keys: setup-tools-uv-${{ runner.os }}-${{ runner.arch }}-${{ steps.mise.outputs.python }}-
