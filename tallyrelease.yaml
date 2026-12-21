@@ -36,12 +36,6 @@ units:
         pattern: "@{id}-v{major}"
       - file: actions/run-commitlint/README.md
         pattern: "@{id}-v{version}"
-  actions/run-release-please:
-    versionFiles:
-      - file: actions/run-release-please/README.md
-        pattern: "@{id}-v{major}"
-      - file: actions/run-release-please/README.md
-        pattern: "@{id}-v{version}"
   actions/run-tallyrelease:
     versionFiles:
       - file: actions/run-tallyrelease/README.md
