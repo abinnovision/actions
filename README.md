@@ -113,7 +113,7 @@ Actions and workflows in this monorepo can reference each other. In source code,
 ```yaml
 steps:
   - uses: abinnovision/actions@setup-tools-dev
-  - uses: abinnovision/actions@run-release-please-dev
+  - uses: abinnovision/actions@run-tallyrelease-dev
 ```
 
 Published packages declare their internal dependencies in `package.json` via the `actionDependencies` field:
@@ -121,7 +121,7 @@ Published packages declare their internal dependencies in `package.json` via the
 ```json
 {
   "actionDependencies": {
-    "run-release-please": "*",
+    "run-tallyrelease": "*",
     "setup-gcp": "*",
     "setup-tools": "*"
   }
