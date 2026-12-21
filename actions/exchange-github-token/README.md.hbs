@@ -19,7 +19,7 @@ permissions:
 
 steps:
   - id: token
-    uses: abinnovision/actions@exchange-github-token-v1
+    uses: abinnovision/actions@{{name}}-v{{version.major}}
     with:
       broker-url: $\{{ secrets.GH_TOKEN_BROKER_URL }}
       scope: |
