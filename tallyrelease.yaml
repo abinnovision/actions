@@ -54,12 +54,6 @@ units:
         pattern: "@{id}-v{major}"
       - file: actions/setup-gcp/README.md
         pattern: "@{id}-v{version}"
-  actions/setup-k8s-tools:
-    versionFiles:
-      - file: actions/setup-k8s-tools/README.md
-        pattern: "@{id}-v{major}"
-      - file: actions/setup-k8s-tools/README.md
-        pattern: "@{id}-v{version}"
   actions/setup-node:
     versionFiles:
       - file: actions/setup-node/README.md
