@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/abinnovision/actions/compare/setup-gcp-source-v1.2.0...setup-gcp-source-v2.0.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* **setup-gcp:** remove the deprecated auth input ([#795](https://github.com/abinnovision/actions/issues/795))
+
+### Features
+
+* **setup-gcp:** remove the deprecated auth input ([#795](https://github.com/abinnovision/actions/issues/795)) ([45c254b](https://github.com/abinnovision/actions/commit/45c254b077622c586162f5eedba570226cd953f1))
+
 ## [1.2.0](https://github.com/abinnovision/actions/compare/setup-gcp-source-v1.1.1...setup-gcp-source-v1.2.0) (2026-09-30)
 
 

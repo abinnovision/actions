@@ -11,7 +11,7 @@ Authenticates through a Workload Identity Federation provider.
 jobs:
   <job>:
     steps:
-      - uses: abinnovision/actions@setup-gcp-v1
+      - uses: abinnovision/actions@setup-gcp-v2
         with:
           workload-identity-provider: ${{ <workload-identity-provider> }}
 ```
@@ -22,8 +22,8 @@ jobs:
 
 This action can be used with different version ranges. The following ranges are available:
 
-- `abinnovision/actions@setup-gcp-v1`: Targeting major version <!-- x-release-please-major -->
-- `abinnovision/actions@setup-gcp-v1.2.0`: Targeting a patch version <!-- x-release-please-version -->
+- `abinnovision/actions@setup-gcp-v2`: Targeting major version <!-- x-release-please-major -->
+- `abinnovision/actions@setup-gcp-v2.0.0`: Targeting a patch version <!-- x-release-please-version -->
 
 ## Inputs
 

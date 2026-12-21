@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.1.1](https://github.com/abinnovision/actions/compare/gitops-update-tags-source-v3.1.0...gitops-update-tags-source-v3.1.1) (2026-12-21)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * exchange-github-token bumped to 2.0.0
+    * setup-gcp bumped to 2.0.0
+    * setup-tools bumped to 2.2.0
+
 ## [3.1.0](https://github.com/abinnovision/actions/compare/gitops-update-tags-source-v3.0.3...gitops-update-tags-source-v3.1.0) (2026-11-21)
 
 

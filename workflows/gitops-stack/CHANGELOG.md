@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.3.2](https://github.com/abinnovision/actions/compare/gitops-stack-source-v2.3.1...gitops-stack-source-v2.3.2) (2026-12-21)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * setup-tools bumped to 2.2.0
+
 ## [2.3.1](https://github.com/abinnovision/actions/compare/gitops-stack-source-v2.3.0...gitops-stack-source-v2.3.1) (2026-12-12)
 
 

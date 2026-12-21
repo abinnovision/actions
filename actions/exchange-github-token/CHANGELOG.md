@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/abinnovision/actions/compare/exchange-github-token-source-v1.4.2...exchange-github-token-source-v2.0.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* **exchange-github-token:** remove the deprecated repositories input ([#796](https://github.com/abinnovision/actions/issues/796))
+
+### Features
+
+* **exchange-github-token:** remove the deprecated repositories input ([#796](https://github.com/abinnovision/actions/issues/796)) ([7704918](https://github.com/abinnovision/actions/commit/7704918115116e63d4e8a6c97beaaec017a61e9d))
+
 ## [1.4.2](https://github.com/abinnovision/actions/compare/exchange-github-token-source-v1.4.1...exchange-github-token-source-v1.4.2) (2026-11-19)
 
 

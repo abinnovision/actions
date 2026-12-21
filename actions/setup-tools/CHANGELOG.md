@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/abinnovision/actions/compare/setup-tools-source-v2.1.0...setup-tools-source-v2.2.0) (2026-12-21)
+
+
+### Features
+
+* **setup-tools:** save caches only on the default branch by default ([#792](https://github.com/abinnovision/actions/issues/792)) ([7641129](https://github.com/abinnovision/actions/commit/764112939eca969877429037c85f1611efdee0cc))
+
 ## [2.1.0](https://github.com/abinnovision/actions/compare/setup-tools-source-v2.0.0...setup-tools-source-v2.1.0) (2026-11-21)
 
 
