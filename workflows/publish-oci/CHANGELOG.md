@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.3.1](https://github.com/abinnovision/actions/compare/publish-oci-source-v2.3.0...publish-oci-source-v2.3.1) (2026-12-21)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * exchange-github-token bumped to 2.0.0
+    * setup-gcp bumped to 2.0.0
+
 ## [2.3.0](https://github.com/abinnovision/actions/compare/publish-oci-source-v2.2.0...publish-oci-source-v2.3.0) (2026-11-24)
 
 

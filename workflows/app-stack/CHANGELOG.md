@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.2.0](https://github.com/abinnovision/actions/compare/app-stack-source-v2.1.1...app-stack-source-v2.2.0) (2026-12-21)
+
+
+### Features
+
+* **app-stack:** keep tool caches between check runs ([#790](https://github.com/abinnovision/actions/issues/790)) ([f4be6b8](https://github.com/abinnovision/actions/commit/f4be6b8e11382f7d1f78dde7a05d0cb4906d2f9f))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * exchange-github-token bumped to 2.0.0
+    * setup-tools bumped to 2.2.0
+
 ## [2.1.1](https://github.com/abinnovision/actions/compare/app-stack-source-v2.1.0...app-stack-source-v2.1.1) (2026-12-12)
 
 

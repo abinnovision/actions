@@ -19,7 +19,7 @@ permissions:
 
 steps:
   - id: token
-    uses: abinnovision/actions@exchange-github-token-v1
+    uses: abinnovision/actions@exchange-github-token-v2
     with:
       broker-url: ${{ secrets.GH_TOKEN_BROKER_URL }}
       scope: |
@@ -45,8 +45,8 @@ valid until it expires.
 
 This action can be used with different version ranges. The following ranges are available:
 
-- `abinnovision/actions@exchange-github-token-v1`: Targeting major version <!-- x-release-please-major -->
-- `abinnovision/actions@exchange-github-token-v1.4.2`: Targeting a patch version <!-- x-release-please-version -->
+- `abinnovision/actions@exchange-github-token-v2`: Targeting major version <!-- x-release-please-major -->
+- `abinnovision/actions@exchange-github-token-v2.0.0`: Targeting a patch version <!-- x-release-please-version -->
 
 ## Inputs
 

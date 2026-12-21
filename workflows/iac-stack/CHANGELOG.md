@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.2](https://github.com/abinnovision/actions/compare/iac-stack-source-v2.0.1...iac-stack-source-v2.0.2) (2026-12-21)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * exchange-github-token bumped to 2.0.0
+    * setup-gcp bumped to 2.0.0
+    * setup-tools bumped to 2.2.0
+
 ## [2.0.1](https://github.com/abinnovision/actions/compare/iac-stack-source-v2.0.0...iac-stack-source-v2.0.1) (2026-12-12)
 
 
