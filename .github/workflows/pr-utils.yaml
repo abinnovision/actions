@@ -4,6 +4,11 @@ name: PR Utils
 # Only apply to PRs which target 'main' branch.
 on:
   pull_request:
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
     branches:
       - main
 
