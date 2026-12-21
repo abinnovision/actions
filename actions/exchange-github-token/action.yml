@@ -15,12 +15,8 @@ inputs:
     description: >-
       Resources the token should access, whitespace-separated, using typed prefixes:
       repo:owner/name, org:name, or enterprise:slug. Passed through to the broker as
-      --resource. Defaults to the current repository when neither resources nor repositories is set.
+      --resource. Defaults to the current repository.
     required: false
-  repositories:
-    description: "Deprecated: use `resources`. Repositories the token should access, whitespace-separated."
-    required: false
-    deprecationMessage: "The 'repositories' input is deprecated; use 'resources' with typed prefixes (repo:/org:/enterprise:) instead."
   github-token:
     description: "Token for downloading oidc-token-cli from GitHub releases"
     required: false

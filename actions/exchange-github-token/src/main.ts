@@ -19,16 +19,9 @@ const splitInput = (name: string): string[] =>
  */
 const resolveResources = (): string[] => {
 	const resources = splitInput("resources");
-	const repositories = splitInput("repositories");
-
-	if (repositories.length > 0) {
-		core.warning(
-			"The 'repositories' input is deprecated; use 'resources' with typed prefixes (repo:/org:/enterprise:) instead.",
-		);
-	}
-
-	const all = [...resources, ...repositories];
-	return all.length > 0 ? all : [process.env.GITHUB_REPOSITORY ?? ""];
+	return resources.length > 0
+		? resources
+		: [process.env.GITHUB_REPOSITORY ?? ""];
 };
 
 (async () => {
