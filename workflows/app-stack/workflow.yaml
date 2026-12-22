@@ -253,6 +253,7 @@ jobs:
     env:
       PAYLOAD_SOURCE_UNITS: ${{ needs.configure.outputs.source-units }}
       PAYLOAD_DIST_UNITS: ${{ needs.configure.outputs.dist-units }}
+      TOOL_CACHE_SCOPE: check
     steps:
       - &checkout-token
         id: checkout-token
@@ -343,17 +344,22 @@ jobs:
           fi
 
       # After install, which recreates the root node_modules. The tools key their entries by file content, so any
-      # earlier entry is safe to restore.
-      - name: Cache tool caches
+      # earlier entry is safe to restore. TOOL_CACHE_SCOPE gives each job its own entry, as two jobs cannot save
+      # the same key.
+      - &cache-tools
+        name: Cache tool caches
         uses: actions/cache@v6
         with:
           path: |
             node_modules/.cache
             */*/node_modules/.cache
             !node_modules/*/node_modules/.cache
+            node_modules/.vitest-cache
+            */*/node_modules/.vitest-cache
+            !node_modules/*/node_modules/.vitest-cache
             */*/.next/cache
-          key: app-stack-tools-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
-          restore-keys: app-stack-tools-${{ runner.os }}-${{ runner.arch }}-
+          key: app-stack-tools-${{ runner.os }}-${{ runner.arch }}-${{ env.TOOL_CACHE_SCOPE }}-${{ github.sha }}
+          restore-keys: app-stack-tools-${{ runner.os }}-${{ runner.arch }}-${{ env.TOOL_CACHE_SCOPE }}-
       - name: Check dependencies
         run: |
           yarn dedupe --check || (echo "yarn.lock is not up to date, run 'yarn dedupe'" && exit 1)
@@ -411,11 +417,14 @@ jobs:
       packages: read
       actions: write
       id-token: write
+    env:
+      TOOL_CACHE_SCOPE: test-${{ matrix.test-type }}
     steps:
       - *checkout-token
       - *checkout
       - *setup-tools
       - *install
+      - *cache-tools
       - *build
 
       # Requires test-* scripts in root package.json.
