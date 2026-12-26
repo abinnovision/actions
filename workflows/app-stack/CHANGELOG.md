@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/abinnovision/actions/compare/app-stack-source-v2.2.0...app-stack-source-v2.3.0) (2026-12-26)
+
+
+### Features
+
+* **app-stack:** keep the Vitest module cache in check and test jobs ([#801](https://github.com/abinnovision/actions/issues/801)) ([60631a1](https://github.com/abinnovision/actions/commit/60631a1efcddfef385a42fa3819a7e2ee59ecf3e))
+
 ## [2.2.0](https://github.com/abinnovision/actions/compare/app-stack-source-v2.1.1...app-stack-source-v2.2.0) (2026-12-21)
 
 
