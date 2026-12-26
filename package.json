@@ -1,0 +1,31 @@
+{
+  "name": "gitops-update-tags",
+  "version": "3.1.1",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "abi group GmbH",
+    "email": "info@abigroup.io",
+    "url": "https://abigroup.io/"
+  },
+  "files": [
+    "workflow.yaml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE.md"
+  ],
+  "scripts": {
+    "format:check": "prettier --check '*.{json,json5,yaml,yml,md}'",
+    "format:fix": "prettier --write '*.{json,json5,yaml,yml,md}'"
+  },
+  "prettier": "@abinnovision/prettier-config",
+  "dependencies": {
+    "exchange-github-token": "^2.0.0",
+    "match-paths": "^1.1.0",
+    "setup-gcp": "^2.0.0",
+    "setup-tools": "^2.2.0"
+  },
+  "devDependencies": {
+    "@abinnovision/prettier-config": "^2.2.0",
+    "prettier": "^3.10.3"
+  }
+}
