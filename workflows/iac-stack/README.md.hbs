@@ -10,7 +10,7 @@ It follows the shared [stack contract](../../docs/stacks/README.md) for calling,
 | :---------- | :------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
 | `Configure` | Always                                       | Resolves the mode (`pr`, `main` or `none`) and whether the event is trusted, and validates the configuration    |
 | `Check`     | Always                                       | Node repo checks (`yarn install --immutable`, `yarn dedupe --check`, `yarn check`), then `tofu fmt -check -recursive`, `tofu init -backend=false`, `tofu validate` for every root, and `tofu test` with `enable-tests` |
-| `Plan: <root>` | Trusted pull requests, one job per affected root | `tofu plan` per root and one sticky PR comment per root via [terraform-plan-comment](https://github.com/borchero/terraform-plan-comment); a failed or unrenderable plan replaces it with a link to the run |
+| `Plan: <root>` | Trusted pull requests, one job per affected root | `tofu plan` per root and one sticky PR comment per root via [terraform-plan-comment](https://github.com/borchero/terraform-plan-comment); a failed or unrenderable plan replaces it with a link to the run. Runs in `plan-environment` when set |
 | `Apply: <root>` | Push to `default-branch`, one job per affected root; `workflow_dispatch` on `default-branch`, one job per root | Fresh `tofu plan -out` and `tofu apply` per root in `apply-environment` |
 | `Status`    | Always | Single required status check, fails when any other job failed or was cancelled |
 
@@ -29,6 +29,7 @@ It follows the shared [stack contract](../../docs/stacks/README.md) for calling,
   `gcp-workload-identity-provider`, `state-bucket` and `state-key` inputs override them
 - The repository has a mise config (`mise.toml` or `.tool-versions`) with `nodejs` and `opentofu`, and a `package.json` with a `check` script
 - The `apply-environment` environment (default `production`) is restricted to the default branch
+- With `plan-environment` set, that environment exists. Required reviewers on it make every plan wait for an approval
 - The root module declares an empty GCS backend:
 
 ```hcl

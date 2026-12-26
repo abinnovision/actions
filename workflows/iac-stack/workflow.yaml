@@ -86,6 +86,14 @@ on:
           GitHub environment used by the apply job. Set to an empty string to disable.
           **Default:** `production`
 
+      plan-environment:
+        type: string
+        required: false
+        default: ""
+        description: |-
+          GitHub environment used by the plan jobs, for example to require an approval before a plan gets its secrets.
+          **Default:** No environment.
+
       token-broker-url:
         type: string
         required: false
@@ -425,6 +433,7 @@ jobs:
       needs.configure.outputs.mode == 'pr'
       && needs.configure.outputs.trusted == 'true'
       && needs.configure.outputs.plan-roots != '[]'
+    environment: ${{ inputs.plan-environment || null }}
     strategy:
       fail-fast: false
       matrix:
