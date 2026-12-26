@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/abinnovision/actions/compare/iac-stack-source-v2.0.2...iac-stack-source-v2.1.0) (2026-12-26)
+
+
+### Features
+
+* **iac-stack:** run plan jobs in an optional plan-environment [ABIS-84] ([#803](https://github.com/abinnovision/actions/issues/803)) ([c394b14](https://github.com/abinnovision/actions/commit/c394b1429c92ec5f3df1b29bf65c10e991ddc1fe))
+
 ## [2.0.2](https://github.com/abinnovision/actions/compare/iac-stack-source-v2.0.1...iac-stack-source-v2.0.2) (2026-12-21)
 
 
