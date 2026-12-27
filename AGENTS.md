@@ -13,13 +13,13 @@ example `feat(setup-tools): add a cache [ABIS-123]`.
 Work in this repository follows the abi group skills from [abinnovision/skills](https://github.com/abinnovision/skills).
 When a request matches a row below, your first tool call is that skill.
 
-| When the user asks to ...                                                  | First call              |
-| -------------------------------------------------------------------------- | ----------------------- |
-| plan or split work, create or rewrite a Linear issue                       | `abi:abi-linear`        |
-| commit, open or update a PR, write a PR description                        | `abi:abi-pull-requests` |
-| add a package or dependency, change scripts, build config or `.yarnrc.yml` | `abi:abi-repo`          |
-| change an action, a workflow or CI                                         | `abi:abi-infra`         |
-| record why a decision was made                                             | `abi:abi-adr`           |
+| When the user asks to ...                                                  | First call                       |
+| -------------------------------------------------------------------------- | -------------------------------- |
+| plan or split work, create or rewrite a Linear issue                       | `abi:abi-workflow-linear`        |
+| commit, open or update a PR, write a PR description                        | `abi:abi-workflow-pull-requests` |
+| add a package or dependency, change scripts, build config or `.yarnrc.yml` | `abi:abi-conventions-repo`       |
+| change an action, a workflow or CI                                         | `abi:abi-infra`                  |
+| record why a decision was made                                             | `abi:abi-workflow-adr`           |
 
 ## Project structure
 
