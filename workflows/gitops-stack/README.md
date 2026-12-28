@@ -255,6 +255,9 @@ The root `package.json` provides the `check` script, here formatting only:
 | `kubeconform` | Schema validation | Fails `Check` |
 | `kube-score`  | Best practices    | Warning only  |
 
+When a schema download fails, `kubeconform` runs again up to 3 times, after 5, 10 and 20 seconds. Invalid manifests fail
+right away.
+
 ## Advanced Configuration
 
 ### Custom Validation Schema Locations
