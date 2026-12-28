@@ -429,10 +429,18 @@ jobs:
             fi
 
             if [[ "$INPUT_ENABLE_KUBECONFORM" == "true" ]]; then
-              if ! kubeconform -strict -summary -cache "$RUNNER_TEMP/kubeconform-cache" "${schema_args[@]}" "$manifests" 2>&1 | tee "$logs/kubeconform.log"; then
-                echo "::error::kubeconform validation failed for $app"
-                failed+=("$app")
-              fi
+              # kubeconform retries failed downloads almost immediately, so wait out short outages here.
+              delay=5
+              until kubeconform -strict -summary -cache "$RUNNER_TEMP/kubeconform-cache" "${schema_args[@]}" "$manifests" 2>&1 | tee "$logs/kubeconform.log"; do
+                if [[ "$delay" -gt 20 ]] || ! grep -qE "downloading schema at|failed parsing schema from" "$logs/kubeconform.log"; then
+                  echo "::error::kubeconform validation failed for $app"
+                  failed+=("$app")
+                  break
+                fi
+                echo "Schema download failed, retrying in ${delay}s"
+                sleep "$delay"
+                delay=$((delay * 2))
+              done
             fi
 
             if [[ "$INPUT_ENABLE_KUBE_SCORE" == "true" ]]; then
