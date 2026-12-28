@@ -94,6 +94,31 @@ on:
           GitHub environment used by the plan jobs, for example to require an approval before a plan gets its secrets.
           **Default:** No environment.
 
+      plan-on-pull-request:
+        type: boolean
+        required: false
+        default: true
+        description: |-
+          Plan on trusted pull requests. Set to `false` if only a workflow on `default-branch` may plan, see `plan-commit`.
+          **Default:** `true`
+
+      plan-commit:
+        type: string
+        required: false
+        default: ""
+        description: |-
+          Plans every root of this commit of a pull request instead of the commit of the event, and never applies.
+          Requires `plan-pull-request`. The caller decides which commits may use the credentials.
+          **Default:** The commit of the event.
+
+      plan-pull-request:
+        type: string
+        required: false
+        default: ""
+        description: |-
+          Number of the pull request that gets the plan of `plan-commit` as a comment.
+          **Default:** The pull request of the event.
+
       token-broker-url:
         type: string
         required: false
@@ -163,8 +188,8 @@ jobs:
       # Last successful run lookup of `tallyrelease affected` on push.
       actions: read
     outputs:
-      # Commit under test: PR head, merge group head or the pushed commit.
-      commit-sha: ${{ steps.event.outputs.commit-sha }}
+      # Commit under test: plan-commit, PR head, merge group head or the pushed commit.
+      commit-sha: ${{ inputs.plan-commit || steps.event.outputs.commit-sha }}
 
       # Operation against the backend: pr, main or none. A dispatch on the default branch is main.
       mode: ${{ steps.scope.outputs.mode }}
@@ -207,10 +232,16 @@ jobs:
           REF: ${{ github.ref }}
           DEFAULT_BRANCH: ${{ inputs.default-branch }}
           AFFECTED: ${{ inputs.affected }}
+          PLAN_ON_PULL_REQUEST: ${{ inputs.plan-on-pull-request }}
+          PLAN_COMMIT: ${{ inputs.plan-commit }}
         run: |
           affected=false
 
-          if [[ "$EVENT_NAME" == "workflow_dispatch" && "$REF" == "refs/heads/$DEFAULT_BRANCH" ]]; then
+          if [[ -n "$PLAN_COMMIT" ]]; then
+            MODE="pr"
+          elif [[ "$MODE" == "pr" && "$PLAN_ON_PULL_REQUEST" == "false" ]]; then
+            MODE="none"
+          elif [[ "$EVENT_NAME" == "workflow_dispatch" && "$REF" == "refs/heads/$DEFAULT_BRANCH" ]]; then
             MODE=main
           elif [[ "$MODE" == "main" || ( "$MODE" == "pr" && "$TRUSTED" == "true" ) ]]; then
             affected="$AFFECTED"
@@ -224,7 +255,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ steps.event.outputs.commit-sha }}
+          ref: ${{ inputs.plan-commit || steps.event.outputs.commit-sha }}
           fetch-depth: ${{ steps.scope.outputs.affected == 'true' && '0' || '1' }}
           filter: blob:none
           sparse-checkout-cone-mode: false
@@ -523,6 +554,7 @@ jobs:
           working-directory: ${{ matrix.root }}
           planfile: tfplan
           header: "OpenTofu plan: `${{ matrix.root }}`"
+          pr-number: ${{ inputs.plan-pull-request }}
 
       # Replaces the sticky plan comment so a stale plan is never shown as current.
       - name: Comment plan failure on pull request
@@ -531,8 +563,8 @@ jobs:
           PLAN_OUTCOME: ${{ steps.plan.outcome }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ inputs.plan-pull-request || github.event.pull_request.number }}
+          HEAD_SHA: ${{ needs.configure.outputs.commit-sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           HEADER="## OpenTofu plan: \`$WORKING_DIR\`"
@@ -588,6 +620,19 @@ jobs:
       contents: read
       id-token: write
     steps:
+      - name: Refuse an outdated re-run
+        if: github.run_attempt > 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ needs.configure.outputs.commit-sha }}
+          DEFAULT_BRANCH: ${{ inputs.default-branch }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$DEFAULT_BRANCH" --jq .object.sha)
+          if [[ "$head" != "$COMMIT" ]]; then
+            echo "::error::$DEFAULT_BRANCH has moved on. A re-run would bring back an older state."
+            exit 1
+          fi
+
       - *checkout
       - *setup-tools
       - *configure-state-encryption
