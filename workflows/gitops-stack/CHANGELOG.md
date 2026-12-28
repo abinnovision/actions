@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.3](https://github.com/abinnovision/actions/compare/gitops-stack-source-v2.3.2...gitops-stack-source-v2.3.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **gitops-stack:** retry failed schema downloads ([#812](https://github.com/abinnovision/actions/issues/812)) ([97b7ec0](https://github.com/abinnovision/actions/commit/97b7ec00980ae40caa206c44b6d606e930df2fe4))
+
 ## [2.3.2](https://github.com/abinnovision/actions/compare/gitops-stack-source-v2.3.1...gitops-stack-source-v2.3.2) (2026-12-21)
 
 

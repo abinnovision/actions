@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/abinnovision/actions/compare/iac-stack-source-v2.1.0...iac-stack-source-v2.1.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **iac-stack:** install a fixed oidc-token-cli version ([#811](https://github.com/abinnovision/actions/issues/811)) ([a5886d6](https://github.com/abinnovision/actions/commit/a5886d6a61b174aa2e4c50c24135bdcf235fded4))
+
 ## [2.1.0](https://github.com/abinnovision/actions/compare/iac-stack-source-v2.0.2...iac-stack-source-v2.1.0) (2026-12-28)
 
 
