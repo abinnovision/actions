@@ -1634,7 +1634,7 @@ __metadata:
     jiti: "npm:^2.7.0"
     js-yaml: "npm:^5.6.1"
     prettier: "npm:^3.10.3"
-    sort-package-json: "npm:^4.2.0"
+    sort-package-json: "npm:^4.2.1"
     tablemark: "npm:^4.1.0"
     tsx: "npm:^4.23.16"
     turbo: "npm:^2.11.17"
@@ -3259,9 +3259,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sort-package-json@npm:^4.2.0":
-  version: 4.2.0
-  resolution: "sort-package-json@npm:4.2.0"
+"sort-package-json@npm:^4.2.1":
+  version: 4.2.1
+  resolution: "sort-package-json@npm:4.2.1"
   dependencies:
     detect-indent: "npm:^7.0.2"
     detect-newline: "npm:^4.0.1"
@@ -3272,7 +3272,7 @@ __metadata:
     tinyglobby: "npm:^0.2.17"
   bin:
     sort-package-json: cli.js
-  checksum: 10/94d1b9ccc5cc5409f206bc4f5c9f3fc6318586a83910fe1f0e516660a7eb3d69b03eecb86d6668ecaff4c90ec44d3a468b4e61da3373e0ce9782a2e372b04449
+  checksum: 10/1c802942497d7cc5e698f662686283c8886cd4c9d3484f413fef41c09a7d9109a0616a9ba94de0fa261cd0101ce1502ecb0552e3477b36719328b5dc5b0c2336
   languageName: node
   linkType: hard
 
