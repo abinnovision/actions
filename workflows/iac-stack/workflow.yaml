@@ -531,6 +531,7 @@ jobs:
         uses: abinnovision/actions@exchange-github-token-dev
         with:
           broker-url: ${{ inputs.token-broker-url || vars.TOKEN_BROKER_URL }}
+          oidc-token-cli-version: 0.11.0
           scope: ${{ needs.configure.outputs.github-token-scope }}
           resources: ${{ inputs.github-token-resources }}
 
