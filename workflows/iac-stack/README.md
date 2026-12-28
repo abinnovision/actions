@@ -10,8 +10,8 @@ It follows the shared [stack contract](../../docs/stacks/README.md) for calling,
 | :-------------- | :------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Configure`     | Always                                                                                                         | Resolves the mode (`pr`, `main` or `none`) and whether the event is trusted, and validates the configuration                                                                                                                                    |
 | `Check`         | Always                                                                                                         | Node repo checks (`yarn install --immutable`, `yarn dedupe --check`, `yarn check`), then `tofu fmt -check -recursive`, `tofu init -backend=false`, `tofu validate` for every root, and `tofu test` with `enable-tests`                          |
-| `Plan: <root>`  | Trusted pull requests, one job per affected root                                                               | `tofu plan` per root and one sticky PR comment per root via [terraform-plan-comment](https://github.com/borchero/terraform-plan-comment); a failed or unrenderable plan replaces it with a link to the run. Runs in `plan-environment` when set |
-| `Apply: <root>` | Push to `default-branch`, one job per affected root; `workflow_dispatch` on `default-branch`, one job per root | Fresh `tofu plan -out` and `tofu apply` per root in `apply-environment`                                                                                                                                                                         |
+| `Plan: <root>`  | Trusted pull requests, one job per affected root; with `plan-commit`, one job per root                         | `tofu plan` per root and one sticky PR comment per root via [terraform-plan-comment](https://github.com/borchero/terraform-plan-comment); a failed or unrenderable plan replaces it with a link to the run. Runs in `plan-environment` when set |
+| `Apply: <root>` | Push to `default-branch`, one job per affected root; `workflow_dispatch` on `default-branch`, one job per root | Fresh `tofu plan -out` and `tofu apply` per root in `apply-environment`. A re-run is refused once `default-branch` has moved on                                                                                                                 |
 | `Status`        | Always                                                                                                         | Single required status check, fails when any other job failed or was cancelled                                                                                                                                                                  |
 
 - `working-directory` takes patterns, one per line, where `*` matches one path segment and skips dot directories. Every pattern must match a root. Every matching directory with a `*.tf` or `*.tofu` file is a root and gets its own `Plan` and `Apply` job
@@ -128,6 +128,23 @@ in the repository. A repository config must enable `terraform` for the roots, ot
 Add `workflow_dispatch` to the caller triggers to apply every root on demand, for example to correct drift. Set
 `affected: false` to plan and apply every root on every run.
 
+### Plan from the default branch
+
+On a pull request, the caller workflow comes from the pull request itself. To let only a workflow on `default-branch`
+plan, set `plan-on-pull-request: false` in the pull request caller and start the plan from a second caller, for example
+on `workflow_dispatch`:
+
+```yaml
+with:
+  working-directory: tofu/*
+  plan-commit: ${{ needs.gate.outputs.commit }}
+  plan-pull-request: ${{ needs.gate.outputs.pull-request }}
+```
+
+- Every root of `plan-commit` gets a plan and a comment on `plan-pull-request`. Nothing is applied
+- The code of `plan-commit` runs with the plan credentials, so the caller has to check the commit first, for example
+  that a code owner approved exactly this commit
+
 ### State encryption migration
 
 The encryption config allows reading an existing unencrypted state as a fallback. The first apply rewrites
@@ -197,6 +214,9 @@ with:
 | `default-branch`                 | Branch that triggers the apply job on push.<br>**Default:** `main`                                                                                                                                                                                                                                                                                                                                                                        | No       | `main`       |
 | `apply-environment`              | GitHub environment used by the apply job. Set to an empty string to disable.<br>**Default:** `production`                                                                                                                                                                                                                                                                                                                                 | No       | `production` |
 | `plan-environment`               | GitHub environment used by the plan jobs, for example to require an approval before a plan gets its secrets.<br>**Default:** No environment.                                                                                                                                                                                                                                                                                              | No       | _empty_      |
+| `plan-on-pull-request`           | Plan on trusted pull requests. Set to `false` if only a workflow on `default-branch` may plan, see `plan-commit`.<br>**Default:** `true`                                                                                                                                                                                                                                                                                                  | No       | `true`       |
+| `plan-commit`                    | Plans every root of this commit of a pull request instead of the commit of the event, and never applies.<br>Requires `plan-pull-request`. The caller decides which commits may use the credentials.<br>**Default:** The commit of the event.                                                                                                                                                                                              | No       | _empty_      |
+| `plan-pull-request`              | Number of the pull request that gets the plan of `plan-commit` as a comment.<br>**Default:** The pull request of the event.                                                                                                                                                                                                                                                                                                               | No       | _empty_      |
 | `token-broker-url`               | URL of the token broker for OIDC token exchange.<br>**Default:** Falls back to `vars.TOKEN_BROKER_URL` if not provided.                                                                                                                                                                                                                                                                                                                   | No       | _empty_      |
 | `github-token-plan-scope`        | Token broker scopes for the GitHub token used by plan, whitespace-separated.<br>The token is exported as `GITHUB_TOKEN` for the OpenTofu GitHub provider.<br>**Default:** Empty, the token exchange is skipped.<br>**Example:** `contents:read administration:read`                                                                                                                                                                       | No       | _empty_      |
 | `github-token-apply-scope`       | Token broker scopes for the GitHub token used by apply, whitespace-separated.<br>The token is exported as `GITHUB_TOKEN` for the OpenTofu GitHub provider.<br>**Default:** Empty, the token exchange is skipped.<br>**Example:** `contents:write administration:write`                                                                                                                                                                    | No       | _empty_      |
