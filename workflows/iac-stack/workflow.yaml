@@ -234,8 +234,14 @@ jobs:
           AFFECTED: ${{ inputs.affected }}
           PLAN_ON_PULL_REQUEST: ${{ inputs.plan-on-pull-request }}
           PLAN_COMMIT: ${{ inputs.plan-commit }}
+          PLAN_PULL_REQUEST: ${{ inputs.plan-pull-request }}
         run: |
           affected=false
+
+          if [[ -n "$PLAN_COMMIT" && -z "$PLAN_PULL_REQUEST" ]]; then
+            echo "::error::plan-commit needs plan-pull-request."
+            exit 1
+          fi
 
           if [[ -n "$PLAN_COMMIT" ]]; then
             MODE="pr"
