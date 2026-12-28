@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.9](https://github.com/abinnovision/actions/compare/run-commitlint-source-v1.3.8...run-commitlint-source-v1.3.9) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump conventional-changelog-conventionalcommits from 10.4.1 to 10.4.3 ([#807](https://github.com/abinnovision/actions/issues/807)) ([034093f](https://github.com/abinnovision/actions/commit/034093f7c1f216fb1992943fff2c304d709f5567))
+
 ## [1.3.8](https://github.com/abinnovision/actions/compare/run-commitlint-source-v1.3.7...run-commitlint-source-v1.3.8) (2026-12-12)
 
 
