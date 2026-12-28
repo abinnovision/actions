@@ -32,7 +32,7 @@
 		"@commitlint/format": "21.3.0",
 		"@commitlint/lint": "21.3.0",
 		"chalk": "^6.0.1",
-		"conventional-changelog-conventionalcommits": "10.4.1"
+		"conventional-changelog-conventionalcommits": "10.4.3"
 	},
 	"devDependencies": {
 		"@abinnovision/eslint-config-base": "^3.4.2",
